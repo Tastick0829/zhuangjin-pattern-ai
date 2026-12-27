@@ -33,6 +33,19 @@
 
 ---
 
+## 关键词 / Keywords
+
+> 如果你在找这些东西，这个仓库大概率就是你要的。
+
+| 类别 | 词 |
+| --- | --- |
+| **中文** | 壮锦 · 壮族纹样 · 非遗 · 非物质文化遗产 · 纹样生成 · 图生图 · 文创产品 · 民族文化 · 数字化传承 · 纹样设计 |
+| **English** | Zhuang brocade · Zhuang ethnic pattern · intangible cultural heritage · ICH digitization · pattern generation · image-to-image · cultural heritage AI · generative design |
+| **技术栈** | Flux.1-dev · LoRA · kohya-ss/sd-scripts · ComfyUI · LiblibAI · Flask · Canvas |
+| **相关领域** | AIGC · 小样本风格迁移 · 数字人文 · 文化遗产数字化 · 非遗活化 |
+
+---
+
 ## 这是什么
 
 **壮锦新生**是一套**面向非遗纹样数字化再生的 AI 创意生成系统**。用户上传一张壮锦纹样图，系统输出：

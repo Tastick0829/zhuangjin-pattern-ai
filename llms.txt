@@ -1,0 +1,35 @@
+# 壮锦新生 · AI 纹样创意生成系统
+
+> 一个把非遗壮锦纹样「风格化再造 + 文创落地」串成完整链路的 AI 应用：数据集构建 → LoRA 风格微调 → ComfyUI 工作流编排 → Flask Web 应用。
+
+基于 Flux.1-dev + LoRA。用户上传一张壮锦纹样图，系统输出风格化创意纹样与文创产品合成图（马克杯 / 帆布包 / 笔等）。
+
+## 主要文档
+
+- [README](./README.md): 项目总览、系统架构、技术选型理由、快速开始、已知局限
+- [设计方案](./docs/01-design.md): 问题定义、三条路线对比、8 条决策矩阵
+- [数据集](./docs/02-dataset.md): 构成、预处理、打标规范
+- [训练](./docs/03-training.md): 6 组参数演进轨迹、最终版逐项解读、三个常见的坑
+- [工作流](./docs/04-workflow.md): 三代工作流拆解、与 Liblib 的对接机制
+- [应用](./docs/05-application.md): Flask 接口、签名机制、安全问题清单
+- [API 密钥配置](./docs/06-api-keys.md): FreeImageHost 与 LiblibAI 的申请与配置
+
+## 论文
+
+- [论文 Markdown 版](./paper/paper-main.md): 可在线直读，含全部插图
+- [论文 PDF](./paper/paper-main.pdf)
+- [论文 DOCX](./paper/paper-main.docx)
+
+## 代码与资产
+
+- [app/](./app/): Flask 后端（密钥走环境变量）与前端
+- [training/](./training/): 6 组训练参数 TOML
+- [workflow/comfyui/](./workflow/comfyui/): 5 套 ComfyUI / Liblib 工作流 JSON
+- [prompts/captions/](./prompts/captions/): 打标文件
+
+## 技术要点
+
+- 训练：Flux.1-dev + LoRA，networks.lora_flux 注入，dim=2 / alpha=16 / batch=15
+- 推理：图生图（VAEEncode + KSampler denoise<1），保留构图的「文化锚点」
+- 工作流按节点 ID 覆盖参数，同一份工作流服务所有请求
+- 数据集规模约 150 张，几何纹 62% / 动物纹 23% / 植物纹 15%
